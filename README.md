@@ -34,7 +34,9 @@ compilation.
 # News and Noteworthy
 
 v5.0.2 - work in progress
+* Requires at least ph-commons 12.9.2
 * No longer an OSGI bundle
+* Added the new class `CERechnungWebserviceClientVersion` in `webservice-client` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `erechnung-webservice-client-version.properties`
 
 v5.0.1 - 2025-11-16
 * Updated to ph-commons 12.1.0
