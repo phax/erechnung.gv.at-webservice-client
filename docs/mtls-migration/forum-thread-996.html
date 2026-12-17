@@ -1,0 +1,1065 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html
+	dir="ltr"
+	lang="de"
+	data-color-scheme="system"
+>
+
+<head>
+	<meta charset="utf-8">
+		
+	<title>Webservice Migration auf MTLS und Ablöse von txm.portal.at - Rechnungen an e-Rechnung.gv.at - ebInterface Forum</title>
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:site_name" content="ebInterface Forum">
+<meta property="og:title" content="Webservice Migration auf MTLS und Ablöse von txm.portal.at - ebInterface Forum">
+<meta property="og:url" content="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Liebe Rechnungssteller,
+
+wir möchten Sie darüber informieren, dass die Authentifizierung für die Webservice Schnittstelle (V1, V2) von erechnung.gv.at künftig über Mutual TLS (mTLS) erfolgen wird.
+
+Im Zuge dieser Umstellung wird auch die URL der…">
+<meta name="description" content="Liebe Rechnungssteller,
+
+wir möchten Sie darüber informieren, dass die Authentifizierung für die Webservice Schnittstelle (V1, V2) von erechnung.gv.at künftig über Mutual TLS (mTLS) erfolgen wird.
+
+Im Zuge dieser Umstellung wird auch die URL der…">
+<meta name="keywords" content="Webservice, txm.portal.at, erechnung.gv.at, Migration">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" type="text/css" href="https://www.ebinterface.org/style/style-1.css?m=1797365492">
+
+<meta name="timezone" content="Europe/Berlin">
+
+
+<script data-cfasync="false">
+	var WCF_PATH = 'https:\/\/www.ebinterface.org\/';
+	var WSC_API_URL = 'https:\/\/www.ebinterface.org\/';
+	var WSC_RPC_API_URL = 'https://www.ebinterface.org/index.php?api/rpc/';
+	
+	var LANGUAGE_ID = 1;
+	var LANGUAGE_USE_INFORMAL_VARIANT = false;
+	var TIME_NOW = 1797538383;
+	var LAST_UPDATE_TIME = 1797365458;
+	var ENABLE_DEBUG_MODE = false;
+	var ENABLE_PRODUCTION_DEBUG_MODE = true;
+	var ENABLE_DEVELOPER_TOOLS = false;
+	var PAGE_TITLE = 'ebInterface Forum';
+	
+	var REACTION_TYPES = {"1":{"title":"Gef\u00e4llt mir","renderedIcon":"<img\n\tsrc=\"https:\/\/www.ebinterface.org\/images\/reaction\/like.svg\"\n\talt=\"Gef\u00e4llt mir\"\n\tclass=\"reactionType\"\n\tdata-reaction-type-id=\"1\"\n>","iconPath":"https:\/\/www.ebinterface.org\/images\/reaction\/like.svg","showOrder":1,"reactionTypeID":1,"isAssignable":1},"2":{"title":"Danke","renderedIcon":"<img\n\tsrc=\"https:\/\/www.ebinterface.org\/images\/reaction\/thanks.svg\"\n\talt=\"Danke\"\n\tclass=\"reactionType\"\n\tdata-reaction-type-id=\"2\"\n>","iconPath":"https:\/\/www.ebinterface.org\/images\/reaction\/thanks.svg","showOrder":2,"reactionTypeID":2,"isAssignable":1},"3":{"title":"Haha","renderedIcon":"<img\n\tsrc=\"https:\/\/www.ebinterface.org\/images\/reaction\/haha.svg\"\n\talt=\"Haha\"\n\tclass=\"reactionType\"\n\tdata-reaction-type-id=\"3\"\n>","iconPath":"https:\/\/www.ebinterface.org\/images\/reaction\/haha.svg","showOrder":3,"reactionTypeID":3,"isAssignable":1},"4":{"title":"Verwirrend","renderedIcon":"<img\n\tsrc=\"https:\/\/www.ebinterface.org\/images\/reaction\/confused.svg\"\n\talt=\"Verwirrend\"\n\tclass=\"reactionType\"\n\tdata-reaction-type-id=\"4\"\n>","iconPath":"https:\/\/www.ebinterface.org\/images\/reaction\/confused.svg","showOrder":4,"reactionTypeID":4,"isAssignable":1},"5":{"title":"Traurig","renderedIcon":"<img\n\tsrc=\"https:\/\/www.ebinterface.org\/images\/reaction\/sad.svg\"\n\talt=\"Traurig\"\n\tclass=\"reactionType\"\n\tdata-reaction-type-id=\"5\"\n>","iconPath":"https:\/\/www.ebinterface.org\/images\/reaction\/sad.svg","showOrder":5,"reactionTypeID":5,"isAssignable":1}};
+	
+	
+		{
+		const colorScheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+		document.documentElement.dataset.colorScheme = colorScheme;
+	}
+	</script>
+
+<script data-cfasync="false" src="https://www.ebinterface.org/js/WoltLabSuite/WebComponent.min.js?v=1797365458"></script>
+<script data-cfasync="false" src="https://www.ebinterface.org/js/preload/de.preload.js?v=1797365458"></script>
+
+<script data-cfasync="false" src="https://www.ebinterface.org/js/WoltLabSuite.Core.tiny.min.js?v=1797365458"></script>
+<script data-cfasync="false">
+requirejs.config({
+	baseUrl: 'https:\/\/www.ebinterface.org\/js',
+	urlArgs: 't=1797365458'
+	
+});
+
+window.addEventListener('pageshow', function(event) {
+	if (event.persisted) {
+		window.location.reload();
+	}
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script data-cfasync="false" src="https://www.ebinterface.org/js/WoltLabSuite.Forum.tiny.min.js?v=1797365458"></script>
+
+
+<noscript>
+	<style>
+		.jsOnly {
+			display: none !important;
+		}
+		
+		.noJsOnly {
+			display: block !important;
+		}
+	</style>
+</noscript>
+
+
+
+	<script data-eager="true">
+		WoltLabLanguage.registerPhrase('wcf.fancybox.imageError', 'Dieses Bild konnte nicht geladen werden.');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.moveUp', 'Nach oben bewegen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.moveDown', 'Nach unten bewegen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.moveLeft', 'Nach links bewegen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.moveRight', 'Nach rechts bewegen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.zoomIn', 'Vergrößern');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.zoomOut', 'Verkleinern');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggleFull', 'Zoomstufe umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggle1to1', 'Zoomstufe umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.iterateZoom', 'Zoomstufe umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.rotateCcw', 'Gegen den Uhrzeigersinn rotieren');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.rotateCw', 'Im Uhrzeigersinn drehen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.flipX', 'Horizontal drehen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.flipY', 'Vertikal spiegeln');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.reset', 'Zurücksetzen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.error', 'Etwas ist schiefgelaufen.');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.next', 'Weiter');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.prev', 'Zurück');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.goto', 'Gehe zu Seite #%d');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.download', 'Herunterladen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggleFullscreen', 'Vollbildmodus umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggleExpand', 'Umschalten zwischen Vollbildmodus');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggleThumbs', 'Miniaturbilder umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.toggleAutoplay', 'Diashow umschalten');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.close', 'Schließen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.next', 'Weiter');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.prev', 'Zurück');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.modal', 'Sie können diesen Dialog mit der ESC-Taste schließen');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.elementNotFound', 'HTML Element nicht gefunden');
+		WoltLabLanguage.registerPhrase('wcf.fancybox.iframeError', 'Fehler beim Laden der Seite');
+
+	  {
+		let stylesheet = document.getElementById("fancybox-stylesheet");
+		if (stylesheet === null) {
+		  stylesheet = document.createElement("link");
+		  stylesheet.rel = "stylesheet";
+		  stylesheet.type = "text/css";
+		  stylesheet.href = "https://www.ebinterface.org/style/fancybox.css?t=1797365458";
+		  stylesheet.id = "fancybox-stylesheet";
+
+		  document.querySelector('link[rel="stylesheet"]').before(stylesheet);
+		}
+	  }
+	</script>
+			<template id="consentImageViewer" data-show-all-media="0">
+			<div class="messageUserConsent" data-target="">
+	<div class="messageUserConsentHeader">
+		<span class="messageUserConsentTitle">Externer Inhalt</span>
+		<a href="" class="messageUserConsentHost externalURL"></a>
+	</div>
+	<div class="messageUserConsentDescription">Inhalte von externen Seiten werden ohne Ihre Zustimmung nicht automatisch geladen und angezeigt.</div>
+	<div class="messageUserConsentButtonContainer">
+		<button type="button" class="button buttonPrimary small jsButtonMessageUserConsentOnce">Inhalt einmalig anzeigen</button>
+		<button type="button" class="button small jsButtonMessageUserConsentEnable">Alle externen Inhalte anzeigen</button>
+	</div>
+	<div class="messageUserConsentNotice">Durch die Aktivierung der externen Inhalte erklären Sie sich damit einverstanden, dass personenbezogene Daten an Drittplattformen übermittelt werden. Mehr Informationen dazu haben wir in unserer Datenschutzerklärung zur Verfügung gestellt.</div>
+</div>		</template>
+		
+	<script type="application/ld+json">
+{
+"@context": "http://schema.org",
+"@type": "WebSite",
+"url": "https:\/\/www.ebinterface.org\/forum\/",
+"potentialAction": {
+"@type": "SearchAction",
+"target": "https:\/\/www.ebinterface.org\/index.php?search\/\u0026q={search_term_string}",
+"query-input": "required name=search_term_string"
+}
+}
+</script>
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.ebinterface.org/images/favicon/default.apple-touch-icon.png">
+<link rel="manifest" href="https://www.ebinterface.org/images/style-1/manifest-1.json">
+<link rel="icon" type="image/png" sizes="48x48" href="https://www.ebinterface.org/images/favicon/default.favicon-48x48.png">
+<meta name="msapplication-config" content="https://www.ebinterface.org/images/favicon/default.browserconfig.xml">
+<meta name="theme-color" content="#3a6d9c">
+<script>
+	{
+		document.querySelector('meta[name="theme-color"]').content = window.getComputedStyle(document.documentElement).getPropertyValue("--wcfPageThemeColor");
+	}
+</script>
+
+	
+			<link rel="canonical" href="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/">
+		
+					
+		</head>
+
+<body id="tpl_wbb_thread"
+	itemscope itemtype="http://schema.org/WebPage" itemid="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/"	data-template="thread" data-application="wbb" data-page-id="61" data-page-identifier="com.woltlab.wbb.Thread"	data-board-id="23" data-thread-id="996"	class="">
+
+<span id="top"></span>
+
+<div id="pageContainer" class="pageContainer">
+	
+	
+	<div id="pageHeaderContainer" class="pageHeaderContainer">
+	<header id="pageHeader" class="pageHeader">
+		<div id="pageHeaderPanel" class="pageHeaderPanel">
+			<div class="layoutBoundary">
+				<div class="box mainMenu" data-box-identifier="com.woltlab.wcf.MainMenu">
+			
+		
+	<div class="boxContent">
+		<nav aria-label="Hauptmenü">
+	<ol class="boxMenu">
+		
+		
+					<li class="" data-identifier="com.woltlab.wcf.ArticleList">
+				<a
+					href="https://www.ebinterface.org/index.php?article-list/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Artikel</span>
+														</a>
+				
+				</li>				
+									<li class=" boxMenuHasChildren" data-identifier="com.woltlab.wcf.MembersList">
+				<a
+					href="https://www.ebinterface.org/index.php?members-list/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Mitglieder</span>
+																<fa-icon size="16" name="angle-down" solid></fa-icon>
+									</a>
+				
+				<ol class="boxMenuDepth1">				
+									<li class="" data-identifier="com.woltlab.wcf.RecentActivityList">
+				<a
+					href="https://www.ebinterface.org/index.php?recent-activity-list/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Letzte Aktivitäten</span>
+														</a>
+				
+				</li>				
+									<li class="" data-identifier="com.woltlab.wcf.UsersOnlineList">
+				<a
+					href="https://www.ebinterface.org/index.php?users-online-list/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Benutzer online</span>
+														</a>
+				
+				</li>				
+									<li class="" data-identifier="com.woltlab.wcf.Team">
+				<a
+					href="https://www.ebinterface.org/index.php?team/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Team</span>
+														</a>
+				
+				</li>				
+									<li class="" data-identifier="com.woltlab.wcf.UserSearch">
+				<a
+					href="https://www.ebinterface.org/index.php?user-search/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Mitgliedersuche</span>
+														</a>
+				
+				</li>				
+									</ol></li>									<li class="active" data-identifier="com.woltlab.wbb.BoardList">
+				<a
+					href="https://www.ebinterface.org/forum/"					class="boxMenuLink"
+										 aria-current="page"				>
+					<span class="boxMenuLinkTitle">Forum</span>
+														</a>
+				
+				</li>				
+																	
+		
+	</ol>
+</nav>	</div>
+</div><button type="button" class="pageHeaderMenuMobile" aria-expanded="false" aria-label="Menü">
+	<span class="pageHeaderMenuMobileInactive">
+		<fa-icon size="32" name="bars"></fa-icon>
+	</span>
+	<span class="pageHeaderMenuMobileActive">
+		<fa-icon size="32" name="xmark"></fa-icon>
+	</span>
+</button>
+				
+				<nav id="topMenu" class="userPanel">
+	<ul class="userPanelItems">
+									<li id="pageLanguageContainer">
+					
+				</li>
+						<li id="userLogin">
+				<a
+					class="loginLink"
+					href="https://www.ebinterface.org/index.php?login/&amp;url=https%3A%2F%2Fwww.ebinterface.org%2Fforum%2Findex.php%3Fthread%2F996-webservice-migration-auf-mtls-und-abl%25C3%25B6se-von-txm-portal-at%2F"
+					rel="nofollow"
+				>Anmelden</a>
+			</li>
+							<li id="userRegistration">
+					<a
+						class="registrationLink"
+						href="https://www.ebinterface.org/index.php?register/"
+						rel="nofollow"
+					>Registrieren</a>
+				</li>
+							
+								
+							
+		<!-- page search -->
+		<li>
+			<a href="https://www.ebinterface.org/index.php?search/" id="userPanelSearchButton" class="jsTooltip" title="Suche"><fa-icon size="32" name="magnifying-glass"></fa-icon> <span>Suche</span></a>
+		</li>
+	</ul>
+</nav>
+	<a
+		href="https://www.ebinterface.org/index.php?login/&amp;url=https%3A%2F%2Fwww.ebinterface.org%2Fforum%2Findex.php%3Fthread%2F996-webservice-migration-auf-mtls-und-abl%25C3%25B6se-von-txm-portal-at%2F"
+		class="userPanelLoginLink jsTooltip"
+		title="Anmelden"
+		rel="nofollow"
+	>
+		<fa-icon size="32" name="arrow-right-to-bracket"></fa-icon>
+	</a>
+			</div>
+		</div>
+		
+		<div id="pageHeaderFacade" class="pageHeaderFacade">
+			<div class="layoutBoundary">
+				<div id="pageHeaderLogo" class="pageHeaderLogo">
+		
+	<a href="https://www.ebinterface.org/forum/" aria-label="ebInterface Forum">
+		<img src="https://www.ebinterface.org/images/default-logo.png" alt="" class="pageHeaderLogoLarge" height="40" width="281" loading="eager">
+		<img src="https://www.ebinterface.org/images/default-logo-small.png" alt="" class="pageHeaderLogoSmall" height="60" width="110" loading="eager">
+		
+		
+	</a>
+</div>
+				
+					
+
+					
+		
+			
+	
+<button type="button" id="pageHeaderSearchMobile" class="pageHeaderSearchMobile" aria-expanded="false" aria-label="Suche">
+	<fa-icon size="32" name="magnifying-glass"></fa-icon>
+</button>
+
+<div id="pageHeaderSearch" class="pageHeaderSearch">
+	<form method="post" action="https://www.ebinterface.org/index.php?search/">
+		<div id="pageHeaderSearchInputContainer" class="pageHeaderSearchInputContainer">
+			<div class="pageHeaderSearchType dropdown">
+				<a href="#" class="button dropdownToggle" id="pageHeaderSearchTypeSelect">
+					<span class="pageHeaderSearchTypeLabel">Dieses Thema</span>
+					<fa-icon size="16" name="angle-down" solid></fa-icon>
+				</a>
+				<ul class="dropdownMenu">
+					<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;extended=1" data-object-type="everywhere">Alles</a></li>
+					<li class="dropdownDivider"></li>
+					
+											<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;extended=1&amp;type=com.woltlab.wbb.post" data-object-type="com.woltlab.wbb.post" data-parameters='{ "threadID": 996 }'>Dieses Thema</a></li>		<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;extended=1&amp;type=com.woltlab.wbb.post" data-object-type="com.woltlab.wbb.post" data-parameters='{ "boardID": 23 }'>Dieses Forum</a></li>
+						
+						<li class="dropdownDivider"></li>
+					
+					
+																		<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;type=com.woltlab.wcf.article&amp;extended=1" data-object-type="com.woltlab.wcf.article">Artikel</a></li>
+																								<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;type=com.woltlab.wcf.page&amp;extended=1" data-object-type="com.woltlab.wcf.page">Seiten</a></li>
+																																			<li><a href="#" data-extended-link="https://www.ebinterface.org/index.php?search/&amp;type=com.woltlab.wbb.post&amp;extended=1" data-object-type="com.woltlab.wbb.post">Forum</a></li>
+																
+					<li class="dropdownDivider"></li>
+					<li><a class="pageHeaderSearchExtendedLink" href="https://www.ebinterface.org/index.php?search/&amp;extended=1">Erweiterte Suche</a></li>
+				</ul>
+			</div>
+			
+			<input type="search" name="q" id="pageHeaderSearchInput" class="pageHeaderSearchInput" placeholder="Suchbegriff eingeben" autocomplete="off" value="">
+			
+			<button type="submit" class="pageHeaderSearchInputButton button" title="Suche">
+				<fa-icon size="16" name="magnifying-glass"></fa-icon>
+			</button>
+			
+			<div id="pageHeaderSearchParameters"></div>
+			
+					</div>
+	</form>
+</div>
+
+	
+			</div>
+		</div>
+	</header>
+	
+	
+</div>
+	
+	
+	
+	
+	
+	<div class="pageNavigation">
+	<div class="layoutBoundary">
+			<nav class="breadcrumbs" aria-label="Verlaufsnavigation">
+		<ol class="breadcrumbs__list" itemprop="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
+			<li class="breadcrumbs__item" title="ebInterface Forum" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+							<a class="breadcrumbs__link" href="https://www.ebinterface.org/forum/" itemprop="item">
+																<span class="breadcrumbs__title" itemprop="name">ebInterface Forum</span>
+							</a>
+															<meta itemprop="position" content="1">
+																					</li>
+														
+											<li class="breadcrumbs__item" title="ebInterface Rechnungen an e-Rechnung.gv.at" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+							<a class="breadcrumbs__link" href="https://www.ebinterface.org/forum/index.php?board/24-ebinterface-rechnungen-an-e-rechnung-gv-at/" itemprop="item">
+																<span class="breadcrumbs__title" itemprop="name">ebInterface Rechnungen an e-Rechnung.gv.at</span>
+							</a>
+															<meta itemprop="position" content="2">
+																					</li>
+														
+											<li class="breadcrumbs__item" title="Rechnungen an e-Rechnung.gv.at" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+							<a class="breadcrumbs__link" href="https://www.ebinterface.org/forum/index.php?board/23-rechnungen-an-e-rechnung-gv-at/" itemprop="item">
+																	<span class="breadcrumbs__parent_indicator">
+										<fa-icon size="16" name="arrow-left-long"></fa-icon>
+									</span>
+																<span class="breadcrumbs__title" itemprop="name">Rechnungen an e-Rechnung.gv.at</span>
+							</a>
+															<meta itemprop="position" content="3">
+																					</li>
+		</ol>
+	</nav>
+	</div>
+</div>
+	
+	
+	
+	<section id="main" class="main" role="main" 	itemprop="mainEntity" itemscope itemtype="http://schema.org/DiscussionForumPosting"
+	itemid="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/#post2808"
+>
+				
+		<div class="layoutBoundary">
+			
+
+						
+			<div id="content" class="content">
+								
+																<header class="contentHeader messageGroupContentHeader wbbThread" data-thread-id="996" data-is-closed="0" data-is-deleted="0" data-is-disabled="0" data-is-sticky="0" data-is-announcement="0" data-is-link="0">
+		<div class="contentHeaderIcon">
+			<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiPjxwYXRoIGZpbGw9IiM0ZTg2ZWQiIGQ9Ik0wIDBoMTZ2MTZIMHoiLz48dGV4dCB4PSI4IiB5PSI4IiBmaWxsPSJyZ2JhKDAgMCAwIC8gMC44OSkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyI+Tkg8L3RleHQ+PC9zdmc+" width="64" height="64" alt="" class="userAvatarImage">
+															
+		</div>
+
+		<div class="contentHeaderTitle">
+			<h1 class="contentTitle" itemprop="name headline">Webservice Migration auf MTLS und Ablöse von txm.portal.at</h1>
+			<ul class="inlineList contentHeaderMetaData">
+				
+
+				
+
+									<li>
+						<fa-icon size="16" name="user"></fa-icon>
+						<a href="https://www.ebinterface.org/index.php?user/3830-nherold/" data-object-id="3830" class="userLink">nherold</a>					</li>
+				
+				<li>
+					<fa-icon size="16" name="clock"></fa-icon>
+					<a href="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/"><woltlab-core-date-time date="2026-12-17T16:45:39+01:00">17. Dezember 2026 um 16:45</woltlab-core-date-time></a>
+				</li>
+
+				
+				
+				
+
+			</ul>
+
+			<meta itemprop="url" content="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/">
+			<meta itemprop="commentCount" content="0">
+					</div>
+
+		
+	</header>
+													
+				
+				
+				
+				
+				
+
+				
+
+
+
+
+	<div class="contentInteraction">
+		
+					<div class="contentInteractionButtonContainer">
+				
+									 <div class="contentInteractionShareButton">
+						<button type="button" class="button small wsShareButton jsTooltip" title="Teilen" data-link="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/" data-link-title="Webservice Migration auf MTLS und Ablöse von txm.portal.at" data-bbcode="[thread]996[/thread]">
+		<fa-icon size="16" name="share-nodes"></fa-icon>
+	</button>					</div>
+				
+							</div>
+			</div>
+
+
+	<div class="section">
+		<ul
+			class="wbbThreadPostList messageList jsClipboardContainer"
+			data-is-last-page="true"
+			data-last-post-time="1797522339"
+			data-page-no="1"
+			data-type="com.woltlab.wbb.post"
+		>
+							
+
+
+
+			
+		
+		
+		
+	
+	
+			<li
+			id="post2808"
+			class="
+				anchorFixedHeader
+				messageGroupStarter											"
+		>
+			<article class="wbbPost message messageSidebarOrientationLeft jsClipboardObject jsMessage userOnlineGroupMarking3"
+				data-post-id="2808" data-can-edit="0" data-can-edit-inline="0"
+				data-is-closed="0" data-is-deleted="0" data-is-disabled="0"
+								data-object-id="2808" data-object-type="com.woltlab.wbb.likeablePost" data-user-id="3830"											>
+				<meta itemprop="datePublished" content="2026-12-17T16:45:39+01:00">
+													 
+	
+<aside role="presentation" class="messageSidebar member" itemprop="author" itemscope itemtype="http://schema.org/Person">
+	<div class="messageAuthor">
+		
+		
+								
+							<div class="userAvatar">
+					<a href="https://www.ebinterface.org/index.php?user/3830-nherold/" aria-hidden="true" tabindex="-1"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiPjxwYXRoIGZpbGw9IiM0ZTg2ZWQiIGQ9Ik0wIDBoMTZ2MTZIMHoiLz48dGV4dCB4PSI4IiB5PSI4IiBmaWxsPSJyZ2JhKDAgMCAwIC8gMC44OSkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyI+Tkg8L3RleHQ+PC9zdmc+" width="128" height="128" alt="" class="userAvatarImage"></a>					
+									</div>
+						
+			<div class="messageAuthorContainer">
+				<a href="https://www.ebinterface.org/index.php?user/3830-nherold/" class="username userLink" data-object-id="3830" itemprop="url">
+					<span itemprop="name">nherold</span>
+				</a>
+														
+					
+							</div>
+			
+												<div class="userTitle">
+						<span class="badge userTitleBadge">Anfänger</span>
+					</div>
+				
+				
+							
+						</div>
+	
+			
+		
+									<div class="userCredits">
+					<dl class="plain dataList">
+						<dt><a href="https://www.ebinterface.org/index.php?user/3830-nherold/#likes" class="jsTooltip" title="Erhaltene Reaktionen von nherold">Reaktionen</a></dt>
+								<dd>2</dd>
+														
+														
+														
+								<dt><a href="https://www.ebinterface.org/forum/index.php?user-post-list/3830-nherold/" title="Beiträge von nherold" class="jsTooltip">Beiträge</a></dt>
+	<dd>11</dd>
+					</dl>
+				</div>
+			
+				
+		
+	</aside>
+				
+				<div class="messageContent">
+					<header class="messageHeader">
+						<div class="messageHeaderBox">
+							<ul class="messageHeaderMetaData">
+								<li><a href="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/&amp;postID=2808#post2808" rel="nofollow" class="permalink messagePublicationTime"><woltlab-core-date-time date="2026-12-17T16:45:39+01:00">17. Dezember 2026 um 16:45</woltlab-core-date-time></a></li>
+								
+								
+							</ul>
+							
+							<ul class="messageStatus">
+																																																
+								
+							</ul>
+						</div>
+						
+						<ul class="messageQuickOptions">
+															
+														
+															<li>
+									<a href="https://www.ebinterface.org/forum/index.php?thread/996-webservice-migration-auf-mtls-und-abl%C3%B6se-von-txm-portal-at/&amp;postID=2808#post2808" rel="nofollow" class="jsTooltip wsShareButton" title="Teilen" data-link-title="Webservice Migration auf MTLS und Ablöse von txm.portal.at">#1</a>
+								</li>
+														
+														
+							
+						</ul>
+						
+						
+					</header>
+					
+					<div class="messageBody">
+												
+												
+						
+						
+						<div class="messageText" itemprop="text">
+														
+							<p>Liebe Rechnungssteller,</p><p>wir möchten Sie darüber informieren, dass die Authentifizierung für die <strong>Webservice Schnittstelle (V1, V2) von erechnung.gv.at</strong> künftig über <strong>Mutual TLS (mTLS)</strong> erfolgen wird.</p><p>Im Zuge dieser Umstellung wird auch die URL der Schnittstellen geändert.</p><p><strong>Bisherige URL:</strong></p><p><strong>P:</strong></p><p>	<a href="https://txm.portal.at/at.gv.bmf.erb/V1" class="externalURL" rel="nofollow ugc">https://txm.portal.at/at.gv.bmf.erb/V1</a>
+</p><p>	<a href="https://txm.portal.at/at.gv.bmf.erb/V2" class="externalURL" rel="nofollow ugc">https://txm.portal.at/at.gv.bmf.erb/V2</a>
+</p><p><strong>T:</strong></p><p>	<a href="https://txm.portal.at/at.gv.bmf.test/V1" class="externalURL" rel="nofollow ugc">https://txm.portal.at/at.gv.bmf.test/V1</a>
+</p><p>	<a href="https://txm.portal.at/at.gv.bmf.test/V2" class="externalURL" rel="nofollow ugc">https://txm.portal.at/at.gv.bmf.test/V2</a>
+</p><p><strong>Neue URL:</strong></p><p><strong>P:</strong></p><p>	<a href="https://erw.ws.usp.gv.at/at.gv.bmf.erb/wsupload" class="externalURL" rel="nofollow ugc">https://erw.ws.usp.gv.at/at.gv.bmf.erb/wsupload</a>
+</p><p>	<a href="https://erw.ws.usp.gv.at/at.gv.bmf.erb/wsinvoicedelivery200" class="externalURL" rel="nofollow ugc">https://erw.ws.usp.gv.at/at.gv.bmf.erb/wsinvoicedelivery200</a>
+</p><p><strong>T:</strong><br>	<a href="https://erw.ws.usp.gv.at/at.gv.bmf.erb.test/wsupload" class="externalURL" rel="nofollow ugc">https://erw.ws.usp.gv.at/at.gv.bmf.erb.test/wsupload</a>
+</p><p>	<a href="https://erw.ws.usp.gv.at/at.gv.bmf.erb.test/wsinvoicedelivery200" class="externalURL" rel="nofollow ugc">https://erw.ws.usp.gv.at/at.gv.bmf.erb.test/wsinvoicedelivery200</a>
+</p><p>Für die Nutzung der neuen URL ist die Authentifizierung mittels Client-Zertifikat (mTLS) erforderlich.</p><p>Alle Informationen zur Einrichtung sowie die technischen Anforderungen finden Sie in unserer Dokumentation:</p><p><strong>Doku für Softwarehersteller: </strong><a href="https://www.usp.gv.at/hilfe-und-support/benutzerkonten/migration-webservicekonten/mtls-migration-clienthersteller.html" class="externalURL" rel="nofollow ugc">https://www.usp.gv.at/hilfe-und-supp…hersteller.html</a></p><p><strong>Doku für USP-Benutzer: </strong><a href="https://www.usp.gv.at/hilfe-und-support/benutzerkonten/migration-webservicekonten.html" class="externalURL" rel="nofollow ugc">https://www.usp.gv.at/hilfe-und-supp…vicekonten.html</a></p><p>Bitte prüfen Sie die notwendigen Anpassungen rechtzeitig und stellen Sie sicher, dass die Konfiguration vor dem Stichtag abgeschlossen ist.</p><p><strong>Wichtige Termine</strong></p><ul><li>Verbindliche Umstellung: <strong>30.6.2027</strong></li><li>Abschaltung der bisherigen Authentifizierungsmethode: <strong>31.10.2027</strong></li></ul><p>Sollten Sie Fragen haben oder Unterstützung bei der Einrichtung benötigen, wenden Sie sich bitte an:<strong> <a href="mailto:&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#45;&#101;&#114;&#98;&#64;&#98;&#114;&#122;&#46;&#103;&#118;&#46;&#97;&#116;">support-erb@brz.gv.at</a></strong></p><p>Vielen Dank für Ihre Unterstützung.</p><p>Ihr <a href="http://e-Rechnung.gv.at" class="externalURL" rel="nofollow ugc">e-Rechnung.gv.at</a>-Team, <a href="https://www.e-rechnung.gv.at" class="externalURL" rel="nofollow ugc">https://www.e-rechnung.gv.at</a></p>						</div>
+						
+						
+					</div>
+					
+					<footer class="messageFooter">
+												
+												
+						
+						
+						<div class="messageFooterNotes">
+														
+														
+														
+														
+							
+						</div>
+						
+						<div class="messageFooterGroup">
+							
+																	
+	<woltlab-core-reaction-summary
+		data="[]"
+		object-type="com.woltlab.wbb.likeablePost"
+		object-id="2808"
+		selected-reaction="0"
+	></woltlab-core-reaction-summary>
+							
+							<ul class="messageFooterButtonsExtra buttonList smallButtons jsMobileNavigationExtra">
+																									<li>
+										<button
+											type="button"
+											title="Inhalt melden"
+											class="button jsTooltip"
+											data-report-content="com.woltlab.wbb.post"
+											data-object-id="2808"
+										>
+											<fa-icon size="16" name="triangle-exclamation"></fa-icon>
+											<span class="invisible">Inhalt melden</span>
+										</button>
+									</li>
+																																
+							</ul>
+							
+							<ul class="messageFooterButtons buttonList smallButtons jsMobileNavigation">
+																																								
+							</ul>
+						</div>
+
+						
+					</footer>
+				</div>
+			</article>
+		</li>
+		
+	
+	
+		
+		
+	
+	
+															</ul>
+	</div>
+
+
+
+
+
+				
+				
+									<div class="boxesContentBottom">
+						<div class="boxContainer">
+							<section class="box boxInfo" data-box-identifier="com.woltlab.wcf.RegisterButton.content">
+			
+			<h2 class="boxTitle">
+							Jetzt mitmachen!					</h2>
+		
+	<div class="boxContent">
+		<p>Sie haben noch kein Benutzerkonto auf unserer Seite? <a href="https://www.ebinterface.org/index.php?register/">Registrieren Sie sich kostenlos</a> und nehmen Sie an unserer Community teil!</p>
+
+<div class="formSubmit">
+	<a
+		href="https://www.ebinterface.org/index.php?register/"
+		class="button buttonPrimary"
+	>Benutzerkonto erstellen</a>
+	<a
+		href="https://www.ebinterface.org/index.php?login/&amp;url=https%3A%2F%2Fwww.ebinterface.org%2Fforum%2Findex.php%3Fthread%2F996-webservice-migration-auf-mtls-und-abl%25C3%25B6se-von-txm-portal-at%2F"
+		class="button buttonPrimary"
+		rel="nofollow"
+	>Anmelden</a>
+</div>
+	</div>
+</section>
+						</div>
+					</div>
+				
+				
+							</div>
+			
+			
+		</div>
+	</section>
+	
+	
+	
+			<div class="boxesFooterBoxes">
+			<div class="layoutBoundary">
+				<div class="boxContainer">
+					<section class="box">
+			<h2 class="boxTitle">Tags</h2>
+
+			<div class="boxContent">
+				<ul class="tagList">
+											<li><a href="https://www.ebinterface.org/index.php?tagged/4-webservice/&amp;objectType=com.woltlab.wbb.thread" class="tag jsTooltip" title="Themen mit dem Tag „Webservice“">Webservice</a></li>
+											<li><a href="https://www.ebinterface.org/index.php?tagged/5-txm-portal-at/&amp;objectType=com.woltlab.wbb.thread" class="tag jsTooltip" title="Themen mit dem Tag „txm.portal.at“">txm.portal.at</a></li>
+											<li><a href="https://www.ebinterface.org/index.php?tagged/52-erechnung-gv-at/&amp;objectType=com.woltlab.wbb.thread" class="tag jsTooltip" title="Themen mit dem Tag „erechnung.gv.at“">erechnung.gv.at</a></li>
+											<li><a href="https://www.ebinterface.org/index.php?tagged/53-migration/&amp;objectType=com.woltlab.wbb.thread" class="tag jsTooltip" title="Themen mit dem Tag „Migration“">Migration</a></li>
+									</ul>
+			</div>
+		</section>
+	
+	
+											
+													<section class="box" data-box-identifier="com.woltlab.wcf.UsersOnline">
+			
+			<h2 class="boxTitle">
+							<a href="https://www.ebinterface.org/index.php?users-online-list/">Benutzer online in diesem Thema</a>
+					</h2>
+		
+	<div class="boxContent">
+		<ul class="inlineList dotSeparated">
+	<li>1 Mitglied</li>
+	</ul>
+
+	<ul class="inlineList commaSeparated">
+					<li><a href="https://www.ebinterface.org/index.php?user/153-phelger/" data-object-id="153" class="userLink">phelger</a></li>
+			</ul>
+
+		</div>
+</section>
+				</div>
+			</div>
+		</div>
+	
+	
+	<footer id="pageFooter" class="pageFooter">
+		
+					
+			<div class="boxesFooter">
+			<div class="layoutBoundary">
+													<div class="boxContainer">
+						<div class="box" data-box-identifier="com.woltlab.wcf.FooterMenu">
+			
+		
+	<div class="boxContent">
+		<nav aria-label="Footer-Menü">
+	<ol class="boxMenu">
+		
+		
+					<li class="" data-identifier="com.woltlab.wcf.PrivacyPolicy">
+				<a
+					href="https://www.ebinterface.org/index.php?datenschutzerklaerung/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Datenschutzerklärung</span>
+														</a>
+				
+				</li>				
+									<li class="" data-identifier="com.woltlab.wcf.LegalNotice">
+				<a
+					href="https://www.ebinterface.org/index.php?legal-notice/"					class="boxMenuLink"
+														>
+					<span class="boxMenuLinkTitle">Impressum</span>
+														</a>
+				
+				</li>				
+																	
+		
+	</ol>
+</nav>	</div>
+</div>
+					</div>
+				
+			</div>
+		</div>
+		
+			<div id="pageFooterCopyright" class="pageFooterCopyright">
+			<div class="layoutBoundary">
+				<div class="copyright"><a href="https://www.woltlab.com/de/" rel="nofollow">Community-Software: <strong>WoltLab Suite&trade; 6.2.10</strong></a></div>
+			</div>
+		</div>
+	
+</footer>
+</div>
+
+
+
+<div class="pageFooterStickyNotice">
+	
+	
+	<noscript>
+		<div class="info" role="status">
+			<div class="layoutBoundary">
+				<span class="javascriptDisabledWarningText">In Ihrem Webbrowser ist JavaScript deaktiviert. Um alle Funktionen dieser Website nutzen zu können, muss JavaScript aktiviert sein.</span>
+			</div>
+		</div>	
+	</noscript>
+</div>
+
+<script data-cfasync="false">
+	require(['Language', 'WoltLabSuite/Core/BootstrapFrontend', 'User'], function(Language, BootstrapFrontend, User) {
+		
+		
+		User.init(
+			0,
+			'',
+			'',
+			'https://www.ebinterface.org/index.php?guest-token-dialog/'
+		);
+		
+		BootstrapFrontend.setup({
+			backgroundQueue: {
+				url: 'https://www.ebinterface.org/index.php?background-queue-perform/',
+				force: false			},
+						dynamicColorScheme: true,
+			endpointUserPopover: 'https://www.ebinterface.org/index.php?user-popover/',
+			executeCronjobs: undefined,
+											shareButtonProviders: [
+					["Facebook", "Facebook", "<fa-brand size=\"24\"><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 512 512\"><!--! Font Awesome Free 7.3.1 by @fontawesome - https:\/\/fontawesome.com License - https:\/\/fontawesome.com\/license\/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill=\"currentColor\" d=\"M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z\"\/><\/svg><\/fa-brand>"], 
+					["Twitter", "X", "<fa-brand size=\"24\"><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 448 512\"><!--! Font Awesome Free 7.3.1 by @fontawesome - https:\/\/fontawesome.com License - https:\/\/fontawesome.com\/license\/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill=\"currentColor\" d=\"M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z\"\/><\/svg><\/fa-brand>"], 
+					["Reddit", "Reddit", "<fa-brand size=\"24\"><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 512 512\"><!--! Font Awesome Free 7.3.1 by @fontawesome - https:\/\/fontawesome.com License - https:\/\/fontawesome.com\/license\/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill=\"currentColor\" d=\"M0 256C0 114.6 114.6 0 256 0S512 114.6 512 256 397.4 512 256 512L37.1 512c-13.7 0-20.5-16.5-10.9-26.2L75 437C28.7 390.7 0 326.7 0 256zM349.6 153.6c23.6 0 42.7-19.1 42.7-42.7s-19.1-42.7-42.7-42.7c-20.6 0-37.8 14.6-41.8 34-34.5 3.7-61.4 33-61.4 68.4l0 .2c-37.5 1.6-71.8 12.3-99 29.1-10.1-7.8-22.8-12.5-36.5-12.5-33 0-59.8 26.8-59.8 59.8 0 24 14.1 44.6 34.4 54.1 2 69.4 77.6 125.2 170.6 125.2s168.7-55.9 170.6-125.3c20.2-9.6 34.1-30.2 34.1-54 0-33-26.8-59.8-59.8-59.8-13.7 0-26.3 4.6-36.4 12.4-27.4-17-62.1-27.7-100-29.1l0-.2c0-25.4 18.9-46.5 43.4-49.9 4.4 18.8 21.3 32.8 41.5 32.8l.1 .2zM177.1 246.9c16.7 0 29.5 17.6 28.5 39.3s-13.5 29.6-30.3 29.6-31.4-8.8-30.4-30.5 15.4-38.3 32.1-38.3l.1-.1zm190.1 38.3c1 21.7-13.7 30.5-30.4 30.5s-29.3-7.9-30.3-29.6 11.8-39.3 28.5-39.3 31.2 16.6 32.1 38.3l.1 .1zm-48.1 56.7c-10.3 24.6-34.6 41.9-63 41.9s-52.7-17.3-63-41.9c-1.2-2.9 .8-6.2 3.9-6.5 18.4-1.9 38.3-2.9 59.1-2.9s40.7 1 59.1 2.9c3.1 .3 5.1 3.6 3.9 6.5z\"\/><\/svg><\/fa-brand>"], 
+					 
+					["LinkedIn", "LinkedIn", "<fa-brand size=\"24\"><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 448 512\"><!--! Font Awesome Free 7.3.1 by @fontawesome - https:\/\/fontawesome.com License - https:\/\/fontawesome.com\/license\/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill=\"currentColor\" d=\"M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z\"\/><\/svg><\/fa-brand>"], 
+					["Pinterest", "Pinterest", "<fa-brand size=\"24\"><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 512 512\"><!--! Font Awesome Free 7.3.1 by @fontawesome - https:\/\/fontawesome.com License - https:\/\/fontawesome.com\/license\/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill=\"currentColor\" d=\"M504 256c0 137-111 248-248 248-25.6 0-50.2-3.9-73.4-11.1 10.1-16.5 25.2-43.5 30.8-65 3-11.6 15.4-59 15.4-59 8.1 15.4 31.7 28.5 56.8 28.5 74.8 0 128.7-68.8 128.7-154.3 0-81.9-66.9-143.2-152.9-143.2-107 0-163.9 71.8-163.9 150.1 0 36.4 19.4 81.7 50.3 96.1 4.7 2.2 7.2 1.2 8.3-3.3 .8-3.4 5-20.3 6.9-28.1 .6-2.5 .3-4.7-1.7-7.1-10.1-12.5-18.3-35.3-18.3-56.6 0-54.7 41.4-107.6 112-107.6 60.9 0 103.6 41.5 103.6 100.9 0 67.1-33.9 113.6-78 113.6-24.3 0-42.6-20.1-36.7-44.8 7-29.5 20.5-61.3 20.5-82.6 0-19-10.2-34.9-31.4-34.9-24.9 0-44.9 25.7-44.9 60.2 0 22 7.4 36.8 7.4 36.8s-24.5 103.8-29 123.2C161.5 437.2 163.5 467.4 165.6 487 73.4 450.9 8 361.1 8 256 8 119 119 8 256 8S504 119 504 256z\"\/><\/svg><\/fa-brand>"], 
+					 
+					
+				],
+						styleChanger: false,
+								});
+	});
+</script>
+<script data-cfasync="false">
+	// prevent jQuery and other libraries from utilizing define()
+	__require_define_amd = define.amd;
+	define.amd = undefined;
+</script>
+<script data-cfasync="false" src="https://www.ebinterface.org/js/WCF.Combined.tiny.min.js?v=1797365458"></script>
+<script data-cfasync="false">
+	define.amd = __require_define_amd;
+	$.holdReady(true);
+</script>
+<script data-cfasync="false">
+	WCF.User.init(
+		0,
+		''	);
+</script>
+<script data-cfasync="false">
+require(['WoltLabSuite/Core/PushClient'], (PushClient) => {
+	PushClient.setCertificate(window.atob('MIICljCCAhygAwIBAgIRAX+JfQuivpTF4Mm+sHdkxr4wCgYIKoZIzj0EAwMwYDELMAkGA1UEBhMCREUxFTATBgNVBAoTDFdvbHRMYWIgR21iSDEWMBQGA1UECxMNV29sdExhYiBDbG91ZDEiMCAGA1UEAxMZV29sdExhYiBDbG91ZCBDdXN0b21lciBDQTAeFw0yNjEyMTcxNjMzNTRaFw0yNzAzMTcxNjMzNTRaMCoxKDAmBgNVBAMTHzZlZjAxNTBlLmN1c3RvbWVyLndvbHRsYWIuY2xvdWQwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAT23adptUrVvEpBPD1lh6JAFOy405TXgBthm1VPpFUjb7reFwz6YjMFPv8vK6k4LBCFAICx0GefcgIPLmSpahaS7WhAlt0kwUbV6DLVBRhD5UQuIW3SLuCZbAgKjk8tYoOjgc8wgcwwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMB0GA1UdDgQWBBSz5uXpOnADk+gWtkGLsb+OcjPqNzBNBgNVHREERjBEgh82ZWYwMTUwZS5jdXN0b21lci53b2x0bGFiLmNsb3VkgiEqLjZlZjAxNTBlLmN1c3RvbWVyLndvbHRsYWIuY2xvdWQwHwYDVR0jBBgwFoAUCMvugMNjkEo1DwrbFlFLp3cU0bcwCgYIKoZIzj0EAwMDaAAwZQIxAOOQtwRZtBrDTe84LAT3pBlnLrVFgi02KJ9Jb7u8C3LqGE6Gw1uAmKDJCFDtSk4rAgIwXkufA/56fF1QiM9yV/wvaTVW9R+1iiLvPf7DzBFA5FIu+fEdX9+zXm9oUUbbKDaA'));
+});
+</script>
+<script data-cfasync="false" src="https://www.ebinterface.org/forum/js/WBB.tiny.min.js?v=1797365458"></script>
+<script data-cfasync="false">
+	$(function() {
+					require(['WoltLabSuite/Core/Ui/User/Trophy/List'], function (UserTrophyList) {
+				new UserTrophyList();
+			});
+				
+		require(['WoltLabSuite/Forum/Bootstrap'], (Bootstrap) => {
+	Bootstrap.setup();
+});
+require(['WoltLabSuite/Core/Conversation/Bootstrap'], ({ setup }) => {
+	setup();
+});
+		
+			});
+</script>
+<script data-cfasync="false">
+						require(['WoltLabSuite/Core/Language/Chooser'], function(LanguageChooser) {
+							var languages = {
+																	'1': {
+										iconPath: 'https:\/\/www.ebinterface.org\/icon\/flag\/de.svg',
+										languageName: 'Deutsch',
+										languageCode: 'de'
+									}
+								, 									'2': {
+										iconPath: 'https:\/\/www.ebinterface.org\/icon\/flag\/gb.svg',
+										languageName: 'English',
+										languageCode: 'en'
+									}
+															};
+								
+							var callback = function(listItem) {
+								var location;
+								var languageCode = elData(listItem, 'language-code');
+								var link = elBySel('link[hreflang="' + languageCode + '"]');
+								if (link !== null) {
+									location = link.href;
+								}
+								else {
+									location = window.location.toString().replace(/#.*/, '').replace(/(\?|&)l=[0-9]+/g, '');
+								}
+								
+								var delimiter = (location.indexOf('?') == -1) ? '?' : '&';
+								window.location = location + delimiter + 'l=' + elData(listItem, 'language-id') + window.location.hash;
+							};
+							
+							LanguageChooser.init('pageLanguageContainer', 'pageLanguageID', 1, languages, callback);
+						});
+					</script>
+<script data-cfasync="false">
+		require(['WoltLabSuite/Core/Ui/Search/Page'], function(UiSearchPage) {
+			UiSearchPage.init('com.woltlab.wbb.post');
+		});
+	</script>
+<script data-cfasync="false">
+require(['WoltLabSuite/Core/PushClient', 'WoltLabSuite/Forum/Ui/Thread/LastPageHandler'], ({ PushStream, packMessage }, LastPageHandler) => {
+		
+	window.setTimeout(async () => {
+		const isEnabled = await LastPageHandler.ready();
+		if (!isEnabled) {
+			return;
+		}
+
+		const stream = new PushStream(
+			"https:\/\/www.ebinterface.org\/_push\/recv\/com.woltlab.wbb:thread:996"		);
+		stream.addEventListener('message', (event) => {
+			const json = JSON.parse(event.detail.message);
+			window.setTimeout(() => {
+				// Check if the post is already visible to avoid querying the server
+				// when the new message was created by the user themselves.
+				if (document.querySelector(`.wbbPost[data-object-id="${ json.postID }"]`) === null) {
+					void LastPageHandler.checkForNewPosts();
+				}
+			}, 500);
+		});
+
+		stream.listen(packMessage(
+			window.atob('ayRCTwAaY29tLndvbHRsYWIud2JiOnRocmVhZDo5OTY='),
+			window.atob('MGYCMQC2ghlqSlK2KHKwq5p9eFpfRTfW7P1uqMneOlWTCcSaTe65XWjrq260EEcgatkoibMCMQC5v6wVZvouc9uCmlejLx6VbCxpfz9cG2nOCNQwMEAJhXhyxzF3m1wq+sbySmlJTT4='),
+		));
+	}, 200);
+});
+</script>
+<script data-cfasync="false">
+	$(function() {
+		WCF.Language.addObject({
+			'wbb.post.closed': 'Beitrag wurde für Bearbeitungen gesperrt',
+			'wbb.post.copy.title': 'Beiträge kopieren',
+			'wbb.post.edit': 'Beitrag bearbeiten',
+			'wbb.post.edit.close': 'Bearbeitung verbieten',
+			'wbb.post.edit.delete': 'Löschen',
+			'wbb.post.edit.delete.confirmMessage': 'Wollen Sie diesen Beitrag wirklich endgültig löschen?',
+			'wbb.post.edit.deleteCompletely': 'Endgültig löschen',
+			'wbb.post.edit.enable': 'Freischalten',
+			'wbb.post.edit.disable': 'Deaktivieren',
+			'wbb.post.edit.merge': 'Beiträge zusammenfügen',
+			'wbb.post.edit.merge.success': 'Beiträge erfolgreich zusammengefügt',
+			'wbb.post.edit.open': 'Bearbeitung erlauben',
+			'wbb.post.edit.restore': 'Wiederherstellen',
+			'wbb.post.edit.trash.confirmMessage': 'Wollen Sie diesen Beitrag wirklich löschen?',
+			'wbb.post.edit.trash.reason': 'Grund (optional)',
+			'wbb.post.ipAddress.title': 'IP-Adresse',
+			'wbb.post.moderation.redirect': 'Ihr Beitrag unterliegt der Moderation und wird erst nach einer Freischaltung sichtbar.',
+			'wbb.post.moveToNewThread': 'In neues Thema verschieben',
+			'wbb.post.official': 'Offizieller Beitrag',
+			'wbb.thread.closed': 'Geschlossen',
+			'wbb.thread.confirmDelete': 'Wenn Sie dieses Thema endgültig löschen, ist dieser Prozess nicht mehr umkehrbar. Wirklich fortfahren?',
+			'wbb.thread.confirmTrash': 'Wollen Sie dieses Thema wirklich löschen?',
+			'wbb.thread.confirmTrash.reason': 'Begründung (optional)',
+			'wbb.thread.edit.advanced': 'Erweitert',
+			'wbb.thread.edit.close': 'Schließen',
+			'wbb.thread.edit.delete': 'Endgültig löschen',
+			'wbb.thread.edit.done': 'Als erledigt markieren',
+			'wbb.thread.edit.enable': 'Freischalten',
+			'wbb.thread.edit.disable': 'Deaktivieren',
+			'wbb.thread.edit.markPosts': 'Alle Beiträge markieren',
+			'wbb.thread.edit.markThread': 'Thema markieren',
+			'wbb.thread.edit.move': 'Verschieben',
+			'wbb.thread.edit.moveDestination.error.equalsOrigin': 'Ziel- und Quellforum sind identisch.',
+			'wbb.thread.edit.open': 'Öffnen',
+			'wbb.thread.edit.removeLink': 'Link entfernen',
+			'wbb.thread.edit.restore': 'Wiederherstellen',
+			'wbb.thread.edit.scrape': 'Nicht mehr anpinnen',
+			'wbb.thread.edit.sticky': 'Anpinnen',
+			'wbb.thread.edit.trash': 'Löschen',
+			'wbb.thread.edit.undone': 'Als unerledigt markieren',
+			'wbb.thread.edit.unmarkThread': 'Thema demarkieren',
+			'wbb.thread.moved': 'Verschoben',
+			'wbb.thread.newPosts': '{if $newPostsCount == 1}Einen neuen Beitrag{else}{#$newPostsCount} neue Beiträge{\/if} laden',
+			'wbb.thread.sticky': 'Angepinnt',
+			'wcf.global.worker.completed': 'Aufgabe abgeschlossen',
+			'wcf.user.objectWatch.manageSubscription': 'Abonnement verwalten',
+			'wcf.message.bbcode.code.copy': 'Inhalt kopieren',
+			'wcf.message.error.editorAlreadyInUse': 'Der Editor ist bereits aktiv, beenden Sie die Bearbeitung bevor Sie fortfahren.',
+			'wcf.message.status.deleted': 'Gelöscht',
+			'wcf.message.status.disabled': 'Deaktiviert',
+			'wbb.thread.edit.moveThreads': 'Themen verschieben',
+			'wbb.thread.edit': 'Thema bearbeiten',
+			'wcf.label.none': 'Keine Auswahl',
+			'wbb.thread.done': 'Erledigt',
+			'wbb.thread.undone': 'Unerledigt',
+			'wbb.thread.modification.log.thread.hide.confirmMessage': 'Möchten Sie wirklich den Log-Eintrag im Thema ausblenden?'
+		});
+
+							
+				
+		require(['WoltLabSuite/Forum/Controller/Thread', 'WoltLabSuite/Core/Component/Quote/Message', 'WoltLabSuite/Forum/Handler/Thread/ThreadUpdateHandler'], (ControllerThread, { registerContainer }, { ThreadUpdateHandler }) => {
+			registerContainer(".message", ".messageBody", "com.woltlab.wbb.post");
+
+			ControllerThread.init(996, {
+				clipboard: true,
+				postInlineEditor: false,
+				postLoader: false,
+				postManager: false,
+				postLikeHandler: true			}, {
+				clipboard: {
+					hasMarkedItems: false				},
+				postInlineEditor: {
+					canEditInline: false,
+				}
+			});
+
+					});
+
+		
+		
+		require(['WoltLabSuite/Forum/Ui/Thread/LastPageHandler'], (LastPageHandler) => {
+			LastPageHandler.setup();
+		});
+
+		
+		
+			});
+</script>
+
+
+<span id="bottom"></span>
+
+</body>
+</html>

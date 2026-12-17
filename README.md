@@ -21,9 +21,30 @@ Add the following to your pom.xml to use this artifact:
 <dependency>
   <groupId>com.helger.erechnung.gv.at</groupId>
   <artifactId>webservice-client</artifactId>
-  <version>5.0.0</version>
+  <version>5.1.0</version>
 </dependency>
 ```
+
+# Authentication via mTLS
+
+ER>B switches the authentication of the Webservices from WS-Security username and password
+(`txm.portal.at`) to mutual TLS (mTLS) with a client certificate (`erw.ws.usp.gv.at`).
+The switch is mandatory from 2027-06-30, and username and password are no longer accepted from 2027-10-31.
+The USP administrator of the company generates the client certificate in USP and downloads it as a
+PKCS#12 file, protected by one password. The certificates are valid for at most 2 years.
+
+Use `WS120SenderMTls` or `WS200SenderMTls` (since v5.1.0) instead of `WS120Sender` or `WS200Sender`. The old senders remain available in parallel until the switch-off:
+
+```java
+MTlsClientCredentials aCredentials = MTlsClientCredentials.createFromPkcs12 (new FileSystemResource ("usp-client.p12"),
+                                                                             "password".toCharArray ());
+WS200SenderMTls aSender = new WS200SenderMTls (aCredentials);
+// Production endpoint is the default
+aSender.setURL (WS200SenderMTls.ENDPOINT_URL_TEST);
+DeliveryResponseType aResult = aSender.deliverInvoice (aInvoiceBytes, aAttachments, aSettings);
+```
+
+A warning is logged if the client certificate expires within 30 days.
 
 # Tips and tricks
 
@@ -33,7 +54,12 @@ compilation.
 
 # News and Noteworthy
 
-v5.0.2 - work in progress
+v5.1.0 - 2026-12-17
+* Added support for the mTLS authentication against the new ER>B endpoints at `erw.ws.usp.gv.at`
+* Added the new classes `WS120SenderMTls` and `WS200SenderMTls` that authenticate with a client certificate and do not send the WS-Security header
+* Added the new class `MTlsClientCredentials` to load the PKCS#12 client certificate as downloaded from USP
+* Extracted the new abstract base classes `AbstractWS120Sender` and `AbstractWS200Sender`
+* `WS120Sender` and `WS200Sender` with username and password remain available in parallel until the switch-off on 2027-10-31
 * Requires at least ph-commons 12.9.2
 * No longer an OSGI bundle
 * Added the new class `CERechnungWebserviceClientVersion` in `webservice-client` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `erechnung-webservice-client-version.properties`

@@ -16,8 +16,10 @@
  */
 package com.helger.erechnung.erb.ws;
 
+import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 
 import javax.xml.namespace.NamespaceContext;
 
@@ -26,12 +28,18 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
+import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.trait.IGenericImplTrait;
+import com.helger.wsclient.WSClientConfig;
 
 /**
- * Abstract base class for for the e-Rechnung.gv.at Webservice wrapper.
+ * Abstract base class for for the e-Rechnung.gv.at Webservice wrapper.<br>
+ * Senders using username and password (WS-Security) pass the credentials to the constructor,
+ * senders using mTLS use the constructor without arguments and overwrite
+ * {@link #applyAuthentication(WSClientConfig)}.
  *
  * @author Philip Helger
  * @param <IMPLTYPE>
@@ -47,6 +55,7 @@ public abstract class AbstractWSSender <IMPLTYPE extends AbstractWSSender <IMPLT
   public static final boolean DEFAULT_TRUST_ALL_CERTIFICATES = false;
   public static final boolean DEFAULT_TRUST_ALL_HOSTNAMES = false;
 
+  @ChangeNextMajorRelease ("Remove username and password - only mTLS is supported after 2027-10-31")
   private final String m_sWebserviceUsername;
   private final String m_sWebservicePassword;
   private Charset m_aInvoiceEncoding = DEFAULT_INVOICE_ENCODING;
@@ -55,6 +64,26 @@ public abstract class AbstractWSSender <IMPLTYPE extends AbstractWSSender <IMPLT
   private boolean m_bTrustAllHostnames = DEFAULT_TRUST_ALL_HOSTNAMES;
   private NamespaceContext m_aNSCtx;
 
+  /**
+   * Constructor for senders that do not use username and password, e.g. because they authenticate
+   * via mTLS.
+   *
+   * @since 5.1.0
+   */
+  protected AbstractWSSender ()
+  {
+    m_sWebserviceUsername = null;
+    m_sWebservicePassword = null;
+  }
+
+  /**
+   * Constructor for senders that authenticate with username and password via WS-Security.
+   *
+   * @param sWebserviceUsername
+   *        USP Webservice username. May neither be <code>null</code> nor empty.
+   * @param sWebservicePassword
+   *        USP Webservice password. May neither be <code>null</code> nor empty.
+   */
   public AbstractWSSender (@NonNull @Nonempty final String sWebserviceUsername,
                            @NonNull @Nonempty final String sWebservicePassword)
   {
@@ -63,22 +92,20 @@ public abstract class AbstractWSSender <IMPLTYPE extends AbstractWSSender <IMPLT
   }
 
   /**
-   * @return The web service user name as specified in the constructor. Neither <code>null</code>
-   *         nor empty.
+   * @return The web service user name as specified in the constructor. Only <code>null</code> if
+   *         the sender does not use username and password (e.g. for mTLS).
    */
-  @NonNull
-  @Nonempty
+  @Nullable
   public final String getWebserviceUsername ()
   {
     return m_sWebserviceUsername;
   }
 
   /**
-   * @return The web service password as specified in the constructor. Neither <code>null</code> nor
-   *         empty.
+   * @return The web service password as specified in the constructor. Only <code>null</code> if the
+   *         sender does not use username and password (e.g. for mTLS).
    */
-  @NonNull
-  @Nonempty
+  @Nullable
   public final String getWebservicePassword ()
   {
     return m_sWebservicePassword;
@@ -167,10 +194,10 @@ public abstract class AbstractWSSender <IMPLTYPE extends AbstractWSSender <IMPLT
 
   /**
    * @return <code>true</code> if the Webservice connection does not check the hostname as specified
-   *         in the certificate of the receiver. For ER&gt; using the txm.portal.at service, this
-   *         should always be <code>false</code>. If this is enabled, the security of transmission
-   *         cannot be guaranteed! The default value is {@link #DEFAULT_TRUST_ALL_HOSTNAMES}. For
-   *         ER&gt;B the hostname check should always be enabled.
+   *         in the certificate of the receiver. For ER&gt;B this should always be
+   *         <code>false</code>. If this is enabled, the security of transmission cannot be
+   *         guaranteed! The default value is {@link #DEFAULT_TRUST_ALL_HOSTNAMES}. For ER&gt;B the
+   *         hostname check should always be enabled.
    */
   public final boolean isTrustAllHostnames ()
   {
@@ -219,6 +246,59 @@ public abstract class AbstractWSSender <IMPLTYPE extends AbstractWSSender <IMPLT
   {
     m_aNSCtx = aNSCtx;
     return thisAsT ();
+  }
+
+  /**
+   * Apply the authentication to the provided client configuration. This is called after the
+   * certificate and hostname settings were applied. The default implementation adds the WS-Security
+   * username and password header, if a username and password were provided in the constructor.
+   *
+   * @param aWSClientConfig
+   *        The client configuration to modify. Never <code>null</code>.
+   * @throws GeneralSecurityException
+   *         In case of a security error
+   * @since 5.1.0
+   */
+  @OverrideOnDemand
+  protected void applyAuthentication (@NonNull final WSClientConfig aWSClientConfig) throws GeneralSecurityException
+  {
+    if (m_sWebserviceUsername != null && m_sWebservicePassword != null)
+    {
+      // Ensure the WSSE headers are added using our handler
+      aWSClientConfig.handlers ().add (new SOAPAddWSSEHeaderHandler (m_sWebserviceUsername, m_sWebservicePassword));
+    }
+  }
+
+  /**
+   * Create the Webservice client configuration for the provided endpoint URL, considering the
+   * settings of this sender and the authentication.
+   *
+   * @param aURL
+   *        The endpoint URL to use. May not be <code>null</code>.
+   * @return The new client configuration. Never <code>null</code>.
+   * @throws GeneralSecurityException
+   *         In case of a security error
+   * @since 5.1.0
+   */
+  @NonNull
+  protected final WSClientConfig createWSClientConfig (@NonNull final URL aURL) throws GeneralSecurityException
+  {
+    ValueEnforcer.notNull (aURL, "URL");
+
+    final WSClientConfig aWSClientConfig = new WSClientConfig (aURL);
+
+    if (m_bTrustAllCertificates)
+    {
+      // Should not be necessary for ER>B, as the server certificates chain to public root
+      // certificates
+      aWSClientConfig.setSSLSocketFactoryTrustAll ();
+    }
+
+    if (m_bTrustAllHostnames)
+      aWSClientConfig.setHostnameVerifierTrustAll ();
+
+    applyAuthentication (aWSClientConfig);
+    return aWSClientConfig;
   }
 
   @Override

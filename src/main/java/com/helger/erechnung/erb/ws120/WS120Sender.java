@@ -18,48 +18,27 @@ package com.helger.erechnung.erb.ws120;
 
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.List;
 
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
-import com.helger.annotation.style.OverrideOnDemand;
-import com.helger.base.enforce.ValueEnforcer;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.exception.InitializationException;
-import com.helger.erechnung.erb.ws.AbstractWSSender;
-import com.helger.erechnung.erb.ws.SOAPAddWSSEHeaderHandler;
-import com.helger.wsclient.WSClientConfig;
-import com.helger.wsclient.WSHelper;
-import com.helger.xml.serialize.write.XMLWriter;
-import com.helger.xml.serialize.write.XMLWriterSettings;
-
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.AttachmentType;
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.DocumentType;
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.SettingsType;
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.UploadException;
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.WSDocumentUploadService;
-import at.gv.brz.eproc.erb.ws.documentupload._20121205.Wsupload;
-import at.gv.brz.schema.eproc.invoice_uploadstatus_1_0.TypeError;
-import at.gv.brz.schema.eproc.invoice_uploadstatus_1_0.TypeErrorDetail;
-import at.gv.brz.schema.eproc.invoice_uploadstatus_1_0.TypeErrorDetails;
-import at.gv.brz.schema.eproc.invoice_uploadstatus_1_0.TypeUploadStatus;
-import jakarta.xml.ws.BindingProvider;
-import jakarta.xml.ws.WebServiceException;
 
 /**
  * A wrapper for invoking the Webservice 1.2 for e-Rechnung.gv.at. The technical details can be
- * found at
+ * found at the link below.<br>
+ * This sender authenticates with username and password (WS-Security) at txm.portal.at. This
+ * authentication is no longer accepted from 2027-10-31 - use {@link WS120SenderMTls} for the
+ * authentication via mTLS.
  *
  * @see "https://www.erb.gv.at/erb?p=info_channel_ws&tab=ws12"
  * @author Philip Helger
  */
+@ChangeNextMajorRelease ("Remove - only mTLS is supported after 2027-10-31")
 @NotThreadSafe
-public class WS120Sender extends AbstractWSSender <WS120Sender>
+public class WS120Sender extends AbstractWS120Sender <WS120Sender>
 {
   public static final URL ENDPOINT_URL_PRODUCTION;
   public static final URL ENDPOINT_URL_TEST;
@@ -77,172 +56,17 @@ public class WS120Sender extends AbstractWSSender <WS120Sender>
     }
   }
 
-  // Logger to use
-  private static final Logger LOGGER = LoggerFactory.getLogger (WS120Sender.class);
-
-  private URL m_aURL = ENDPOINT_URL_PRODUCTION;
-
   public WS120Sender (@NonNull @Nonempty final String sWebserviceUsername,
                       @NonNull @Nonempty final String sWebservicePassword)
   {
-    super (sWebserviceUsername, sWebservicePassword);
+    super (sWebserviceUsername, sWebservicePassword, ENDPOINT_URL_PRODUCTION);
   }
 
+  // Overridden only to keep the binary compatible return type of previous versions
+  @Override
   @NonNull
-  public final URL getURL ()
+  public WS120Sender setURL (@NonNull final URL aURL)
   {
-    return m_aURL;
-  }
-
-  @NonNull
-  public final WS120Sender setURL (@NonNull final URL aURL)
-  {
-    ValueEnforcer.notNull (aURL, "URL");
-    m_aURL = aURL;
-    return this;
-  }
-
-  @NonNull
-  private static TypeUploadStatus _createError (@NonNull final String sField, @NonNull final String sMessage)
-  {
-    final TypeUploadStatus ret = new TypeUploadStatus ();
-    final TypeError aError = new TypeError ();
-    final TypeErrorDetails aDetails = new TypeErrorDetails ();
-    final TypeErrorDetail aDetail = new TypeErrorDetail ();
-    aDetail.setField (sField);
-    aDetail.setMessage (sMessage);
-    aDetails.addErrorDetail (aDetail);
-    aError.setErrorDetails (aDetails);
-    ret.setError (aError);
-    return ret;
-  }
-
-  /**
-   * Protected method to be overridden.
-   *
-   * @param aWSClientConfig
-   *        Client config to be modified. May not be <code>null</code>.
-   */
-  @OverrideOnDemand
-  protected void modifyWSClientConfig (@NonNull final WSClientConfig aWSClientConfig)
-  {}
-
-  /**
-   * This is the main sending routine. It can be invoked multiple times with different invoices.
-   *
-   * @param aOriginalInvoice
-   *        The original invoice in an XML representation. May not be <code>null</code>. It may be
-   *        in any of the formats supported by ER&gt;B (ebInterface 4.x, 5.x or UBL 2.x).
-   * @param aAttachments
-   *        An optional list of attachments to this invoice. If the list is non- <code>null</code>
-   *        it must contain only non-<code>null</code> elements.
-   * @param aSettings
-   *        The settings element as specified by the ER&gt;B Webservice 1.2. Within this settings
-   *        element e.g. the test-flag can be set. May not be <code>null</code>.
-   * @return A non-<code>null</code> upload status as returned by the ER&gt;B Webservice. In case of
-   *         an internal error, a corresponding error structure is created.
-   */
-  @NonNull
-  public TypeUploadStatus deliverInvoice (@NonNull final Node aOriginalInvoice,
-                                          @Nullable final List <AttachmentType> aAttachments,
-                                          @NonNull final SettingsType aSettings)
-  {
-    ValueEnforcer.notNull (aOriginalInvoice, "OriginalInvoice");
-    ValueEnforcer.notNull (aSettings, "Settings");
-
-    // Convert XML node to a byte array
-    final XMLWriterSettings aXWS = new XMLWriterSettings ().setCharset (getInvoiceEncoding ())
-                                                           .setNamespaceContext (getNamespaceContext ());
-    final byte [] aInvoiceBytes = XMLWriter.getNodeAsBytes (aOriginalInvoice, aXWS);
-    if (aInvoiceBytes == null)
-    {
-      LOGGER.error ("Failed to serialize the specified XML document");
-      return _createError ("document", "Failed to serialize the specified XML document");
-    }
-
-    if (false)
-      LOGGER.info ("Created XML:\n" + new String (aInvoiceBytes, getInvoiceEncoding ()));
-
-    return deliverInvoice (aInvoiceBytes, aAttachments, aSettings);
-  }
-
-  /**
-   * This is the main sending routine. It can be invoked multiple times with different invoices.
-   *
-   * @param aInvoiceBytes
-   *        The byte array representation of the XML invoice to be send. May not be
-   *        <code>null</code>. It may be in any of the formats supported by ER&gt;B (ebInterface
-   *        4.x, 5.x or UBL 2.x).
-   * @param aAttachments
-   *        An optional list of attachments to this invoice. If the list is non- <code>null</code>
-   *        it must contain only non-<code>null</code> elements.
-   * @param aSettings
-   *        The settings element as specified by the ER&gt;B Webservice 1.2. Within this settings
-   *        element e.g. the test-flag can be set. May not be <code>null</code>.
-   * @return A non-<code>null</code> upload status as returned by the ER&gt;B Webservice. In case of
-   *         an internal error, a corresponding error structure is created.
-   */
-  @NonNull
-  public TypeUploadStatus deliverInvoice (@NonNull final byte [] aInvoiceBytes,
-                                          @Nullable final List <AttachmentType> aAttachments,
-                                          @NonNull final SettingsType aSettings)
-  {
-    ValueEnforcer.notNull (aInvoiceBytes, "InvoiceBytes");
-    ValueEnforcer.notNull (aSettings, "Settings");
-
-    // Some debug output
-    WSHelper.enableSoapLogging (isDebugMode ());
-
-    // Prepare document
-    final DocumentType aDocument = new DocumentType ();
-    aDocument.setValue (aInvoiceBytes);
-    aDocument.setEncoding (getInvoiceEncoding ().name ());
-
-    try
-    {
-      final WSClientConfig aWSClientConfig = new WSClientConfig (m_aURL);
-
-      if (isTrustAllCertificates ())
-      {
-        // Maybe required to trust txm.portal.at depending on the installed OS
-        // root certificates.
-        aWSClientConfig.setSSLSocketFactoryTrustAll ();
-      }
-
-      if (isTrustAllHostnames ())
-        aWSClientConfig.setHostnameVerifierTrustAll ();
-
-      // Ensure the WSSE headers are added using our handler
-      aWSClientConfig.handlers ()
-                     .add (new SOAPAddWSSEHeaderHandler (getWebserviceUsername (), getWebservicePassword ()));
-
-      // Customizing callback
-      modifyWSClientConfig (aWSClientConfig);
-
-      // Invoke WS
-      final WSDocumentUploadService aService = new WSDocumentUploadService ();
-      final Wsupload aPort = aService.getWSDocumentUploadPort ();
-      aWSClientConfig.applyWSSettingsToBindingProvider ((BindingProvider) aPort);
-
-      // Main sending
-      final TypeUploadStatus aResult = aPort.uploadDocument (aDocument, aAttachments, aSettings);
-      return aResult;
-    }
-    catch (final UploadException ex)
-    {
-      LOGGER.error ("Error uploading the document to ER>B Webservice 1.2!", ex);
-      return _createError ("document",
-                           ex.getFaultInfo () != null ? ex.getFaultInfo ().getMessage () : ex.getMessage ());
-    }
-    catch (final WebServiceException ex)
-    {
-      LOGGER.error ("Error transmitting the document to ER>B Webservice 1.2!", ex);
-      return _createError ("webservice", ex.getMessage ());
-    }
-    catch (final Throwable t)
-    {
-      LOGGER.error ("Generic error invoking ER>B Webservice 1.2", t);
-      return _createError ("general", t.getMessage ());
-    }
+    return super.setURL (aURL);
   }
 }

@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -42,6 +43,7 @@ import jakarta.xml.ws.handler.soap.SOAPMessageContext;
  * @see "https://www.erb.gv.at/erb?p=info_channel_ws&tab=ws20"
  * @author Philip Helger
  */
+@ChangeNextMajorRelease ("Remove - only mTLS is supported after 2027-10-31")
 public class SOAPAddWSSEHeaderHandler implements SOAPHandler <SOAPMessageContext>
 {
   /** The required XML namespace URI */
